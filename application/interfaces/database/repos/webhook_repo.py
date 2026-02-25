@@ -1,0 +1,16 @@
+from typing import (
+    Protocol,
+    Any,
+    Optional
+)
+from domain.dtos.webhook import (
+    WebhookChechDTO,
+    WebhookDTO
+)
+
+class WebhookRepoInterface(Protocol):
+    async def create_webhook(self, data: dict[str, Any]) -> str: ...
+    async def update_webhook(self, id: str, user_id: str, data: dict[str, Any]) -> Optional[str]: ...
+    async def delete_webhook(self, id: str, user_id: str) -> Optional[str]: ...
+    async def get_webhooks(self, user_id: str) -> list[WebhookDTO]: ...
+    async def get_webhook_by_secret(self, *, hashed_secret: str) -> Optional[WebhookChechDTO]: ...

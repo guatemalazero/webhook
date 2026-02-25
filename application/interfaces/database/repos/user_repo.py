@@ -1,0 +1,16 @@
+from typing import (
+    Protocol,
+    Optional
+)
+from domain.dtos.user import (
+    UserDTO,
+    UserWithWebhooksDTO,
+    UserAuthCheckDTO
+)
+
+class UsersRepoInterface(Protocol):
+    async def create_user(self, *, login: str, password_hash: str) -> str: ...
+    async def update_user(self, user_id: str, data: dict) -> None: ...
+    async def get_user(self, user_id: str) -> UserDTO: ...
+    async def get_user_by_login(self, *, login: str) -> Optional[UserAuthCheckDTO]: ...
+    async def get_user_with_webhooks(self, user_id: str) -> UserWithWebhooksDTO: ...
