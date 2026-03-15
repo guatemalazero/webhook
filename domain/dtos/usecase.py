@@ -13,3 +13,8 @@ class LoginUsecaseReturnDTO:
 @dataclass(frozen=True)
 class CreateTelegramNotificatorUsecaseReturnDTO:
     secret: str
+
+@dataclass(frozen=True)
+class CreateWebhookUsecaseReturnDTO:
+    webhook_id: str
+    endpoint_url: str

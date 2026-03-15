@@ -45,7 +45,7 @@ class RegistrationUsecase:
         refresh_token = self._refresh.create()
         refresh_token_hash = self._refresh.hash(refresh_token)
         dto = RefreshTokenCreateDTO(
-            user_id = user_id,
+            user_id=user_id,
             token_hash=refresh_token_hash,
             expires_at=self._func.get_time(self._timezone) + self._expires
         )

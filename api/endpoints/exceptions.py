@@ -10,7 +10,11 @@ from domain.exceptions.auth import (
     AccessTokenExpiredError,
 )
 from domain.exceptions.webhook_crud import (
-    WebhookNotFoundError,
+    WebhookNotFoundError as WebhookNotFoundCrud,
+)
+from domain.exceptions.webhook_business import (
+    WebhookNotFoundError as WebhookNotFoundBusiness,
+    RequiredJSON
 )
 
 def setup_exceptions(app: FastAPI) -> None:
@@ -31,9 +35,15 @@ def setup_exceptions(app: FastAPI) -> None:
     async def _(request: Request, exc: AccessTokenExpiredError):
         return JSONResponse({"detail": exc.message, "code": exc.code}, 401)
     
-    @app.exception_handler(WebhookNotFoundError)
-    async def _(request: Request, exc: WebhookNotFoundError):
+    @app.exception_handler(WebhookNotFoundCrud)
+    async def _(request: Request, exc: WebhookNotFoundCrud):
         return JSONResponse({"detail": exc.message, "code": exc.code}, 404)
     
-
+    @app.exception_handler(WebhookNotFoundBusiness)
+    async def _(request: Request, exc: WebhookNotFoundBusiness):
+        return JSONResponse({"detail": exc.message, "code": exc.code}, 404)
+    
+    @app.exception_handler(RequiredJSON)
+    async def _(request: Request, exc: RequiredJSON):
+        return JSONResponse({"detail": exc.message, "code": exc.code}, 415)
     

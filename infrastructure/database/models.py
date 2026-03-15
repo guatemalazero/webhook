@@ -3,9 +3,11 @@ from datetime import (
 )
 from typing import (
     Annotated,
+    Dict,
     Any
 )
-from sqlalchemy import String, ForeignKey, DateTime
+from sqlalchemy import String, ForeignKey, DateTime, LargeBinary
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import mapped_column, Mapped, relationship
 from infrastructure.database.base import Base
 from infrastructure.services.func import Func
@@ -33,8 +35,8 @@ class Webhook(Base):
     id: Mapped[pk]
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False)
     name: Mapped[str] = mapped_column(nullable=False)
-    secret: Mapped[str] = mapped_column(nullable=False)
-    notification_address: Mapped[str] = mapped_column(ForeignKey("notificator.id"))
+    secret_hashed: Mapped[str] = mapped_column(nullable=False)
+    notification_id: Mapped[str] = mapped_column(ForeignKey("notificators.id"))
 
     user: Mapped["User"] = relationship(back_populates="webhooks")
 
@@ -48,19 +50,27 @@ class RefreshToken(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 class Task(Base):
-    __tablename__ = "task"
+    __tablename__ = "tasks"
 
     id: Mapped[pk]
     status: Mapped[TaskStatus] = mapped_column(nullable=False, default=TaskStatus.PENDING)
     kind: Mapped[TaskKind] = mapped_column(nullable=False)
-    payload: Mapped[dict[str, Any]] = mapped_column(nullable=False)
+    payload: Mapped[Dict[str, Any]] = mapped_column(JSONB, nullable=False)
 
-class Notificator(Base):
-    __tablename__ = "notificator"
+class WebhookData(Base):
+    __tablename__ = "webhook_data"
 
     id: Mapped[pk]
+    headers: Mapped[Dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    raw_body: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    parsed_body: Mapped[Dict[str, Any]] = mapped_column(JSONB, nullable=False)
+
+class Notificator(Base):
+    __tablename__ = "notificators"
+
+    id: Mapped[pk]
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False)
     kind: Mapped[NotificatorKind] = mapped_column(nullable=False)
-    meta: Mapped[dict[str, Any]] = mapped_column(nullable=True)
+    meta: Mapped[Dict[str, Any]] = mapped_column(JSONB, nullable=True)
     
     user: Mapped["User"] = relationship(back_populates="notificators")
-    

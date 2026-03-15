@@ -10,19 +10,22 @@ from domain.dtos.user import (
     UserCreateDTO,
     UserLoginDTO
 )
-from deps import (
+from dependencies.fastapi import (
     uow,
     refresh_token,
     registration,
     refresh,
     login,
     logout,
+)
+from dependencies.base import (
     access_cookie_expire_time,
     refresh_cookie_expire_time
 )
 
 router = APIRouter(
-    prefix="/auth"
+    prefix="/auth",
+    tags=["Auth"]
 )
 
 @router.post("/register")

@@ -1,7 +1,7 @@
 import asyncio
 import uvicorn
 import logging
-from bootstrap import app
+from fastapi_bootstrap import app
 
 async def main():
    logging.basicConfig(level=logging.INFO)

@@ -8,10 +8,7 @@ from sqlalchemy import (
     delete
 )
 from infrastructure.database.models import Webhook
-from domain.dtos.webhook import (
-    WebhookDTO,
-    WebhookChechDTO
-)
+from domain.dtos.webhook import WebhookDTO
 
 class WebhookRepo:
     def __init__(
@@ -45,12 +42,34 @@ class WebhookRepo:
 
         result =   await self._async_session.execute(statement)
         return result.scalar_one_or_none()
+
+    async def get_webhook(self, filters: dict[str, Any]) -> Optional[WebhookDTO]:
+        statement = select(Webhook).filter_by(**filters)
+
+        st_result = await self._async_session.execute(statement)
+        st_result = st_result.scalar_one_or_none()
+
+        if st_result is None:
+            return None
+        
+        return WebhookDTO(
+            id=st_result.id,
+            user_id=st_result.user_id,
+            name=st_result.name,
+            secret_hashed=st_result.secret_hashed,
+            notification_id=st_result.notification_id
+        )
+        
     
-    async def get_webhooks(self, user_id: str) -> list[WebhookDTO]:
-        statement = select(Webhook).where(Webhook.user_id == user_id)
+    async def get_webhooks(self, filters: dict[str, Any]) -> Optional[list[WebhookDTO]]:
+        statement = select(Webhook).filter_by(**filters)
 
         st_result = await self._async_session.execute(statement)
         st_result = st_result.scalars()
+        
+        if st_result is None:
+            return None
+        
         result: list[WebhookDTO] = []
         for webhook in st_result:
             result.append(
@@ -58,25 +77,9 @@ class WebhookRepo:
                     id = webhook.id,
                     user_id=webhook.user_id,
                     name = webhook.name,
-                    secret=webhook.secret,
-                    notificator_address=webhook.notification_address
+                    secret_hashed=webhook.secret_hashed,
+                    notification_id=webhook.notification_address
                 )
             )
 
         return result
-    
-    async def get_webhook_by_secret(self, *, hashed_secret: str) -> Optional[WebhookChechDTO]:
-        statement = select(Webhook).where(Webhook.secret == hashed_secret)
-
-        st_result = await self._async_session.execute(statement)
-        webhook = st_result.scalar_one_or_none()
-
-        if webhook is None:
-            return None
-        
-        return WebhookChechDTO(
-            id = webhook.id,
-            user_id = webhook.user_id,
-            name = webhook.name,
-            notification_address=webhook.notification_address
-        )

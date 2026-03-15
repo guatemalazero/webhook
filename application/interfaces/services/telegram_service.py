@@ -1,0 +1,9 @@
+from typing import (
+    Protocol,
+    Any
+)
+
+class TelegramServiceInterface(Protocol):
+    async def ping(self, token: str) -> bool: ...
+    async def get_updates(self, token: str, timeout: int, offset: int) -> dict[str, Any]: ...
+    async def send_message(self, token: str, chat_id: str, text: str) -> None: ...

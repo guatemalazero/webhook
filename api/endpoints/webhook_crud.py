@@ -8,7 +8,7 @@ from domain.dtos.webhook import (
     WebhookCreateDTO,
     WebhookUpdateDTO
 )
-from deps import (
+from dependencies.fastapi import (
     create_webhook,
     update_webhook,
     delete_webhook,
@@ -18,7 +18,8 @@ from deps import (
 )
 
 router = APIRouter(
-    prefix="/webhookcrud"
+    prefix="/webhookcrud",
+    tags=["Webhook CRUD Logic"]
 )
 
 @router.post("/create")
@@ -29,13 +30,14 @@ async def _(
     uow: uow
 ):
     dto = WebhookCreateDTO(**data.model_dump())
-    webhook_id = await create_webhook(user_id, dto, uow)
+    usecase_return = await create_webhook(user_id, dto, uow)
 
     await uow.commit()
 
     return {
         "operation": "success",
-        "webhook_id": webhook_id
+        "webhook_id": usecase_return.webhook_id,
+        "endpoint_url": usecase_return.endpoint_url
     }
 
 @router.post("/update/{id}")
@@ -69,17 +71,3 @@ async def _(
     return {
         "operation": "success"
     }
-
-@router.get("/list")
-async def _(
-    user_id: user_id,
-    webhooks_list: webhooks_list,
-    uow: uow
-):
-    result = await webhooks_list(user_id=user_id, uow=uow)
-
-    output = {}
-    for indx, webhook in enumerate(result, 1):
-        output[indx] = WebhookOutSchema(**webhook.to_dict()).model_dump()
-
-    return output

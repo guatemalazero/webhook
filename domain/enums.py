@@ -23,3 +23,8 @@ class TaskKind(str, Enum):
 
 class NotificatorKind(str, Enum):
     TELEGRAM = "telegram"
+
+class TelegramOperation(str, Enum):
+    PING = "ping"
+    SEND_MESSAGE = "send_message"
+    GET_UPDATES = "get_updates"

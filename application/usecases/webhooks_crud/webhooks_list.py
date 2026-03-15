@@ -1,5 +1,8 @@
 from application.interfaces.database.uow import UnitOfWorkInterface
-from domain.dtos.webhook import WebhookDTO
+from domain.dtos.webhook import (
+    WebhookDTO,
+    WebhookFilterDTO
+)
 
 class WebhooksListUsecase:
     def __init__(
@@ -12,7 +15,8 @@ class WebhooksListUsecase:
         user_id: str,
         uow: UnitOfWorkInterface
     ) -> list[WebhookDTO]:
-        result = await uow.webhook.get_webhooks(user_id)
+        filters = WebhookFilterDTO(user_id=user_id)
+        result = await uow.webhook.get_webhooks(filters.filter_to_dict())
 
         return result
     
