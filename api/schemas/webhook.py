@@ -19,5 +19,4 @@ class WebhookUpdateSchema(BaseModel):
 
 class WebhookOutSchema(BaseModel):
     name: Name
-    secret: str
     notification_id: Optional[str] = None

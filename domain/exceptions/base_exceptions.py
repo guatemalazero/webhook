@@ -5,20 +5,20 @@ from typing import (
 )
 
 @dataclass(eq=False)
-class DomainError(Exception):
-    code: str = "domain_error"
-    message: str = "Domain Error"
+class BaseError(Exception):
+    code: str = "base_error"
+    message: str = "Base Error"
     meta: Optional[dict[str, Any]] = None
 
     def __str__(self):
         return self.message
     
 @dataclass(eq=False)
-class NotFoundError(DomainError):
+class NotFoundError(BaseError):
     code: str = "not_found_error"
     message: str = "Not Found Error"
 
 @dataclass(eq=True)
-class WrongDataError(DomainError):
+class WrongDataError(BaseError):
     code: str = "wrong_data_error"
     message: str = "Wrong Data Error"

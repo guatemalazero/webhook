@@ -10,7 +10,7 @@ from application.interfaces.services.func import FuncInterface
 from domain.dtos.user import UserLoginDTO
 from domain.dtos.refresh_token import RefreshTokenCreateDTO
 from domain.dtos.usecase import LoginUsecaseReturnDTO
-from domain.exceptions.auth import UserNotFoundError
+from domain.exceptions.auth_exceptions import UserNotFoundError
 
 class LoginUsecase:
     def __init__(

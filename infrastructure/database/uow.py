@@ -1,5 +1,6 @@
 import logging
 from sqlalchemy.ext.asyncio import async_sessionmaker, AsyncSession
+from infrastructure.services.error_handler_service import ErrorHandlerService
 from infrastructure.database.repos.user_repo import UsersRepo
 from infrastructure.database.repos.refresh_token_repo import RefreshTokenRepo
 from infrastructure.database.repos.webhook_repo import WebhookRepo
@@ -10,11 +11,15 @@ from infrastructure.database.repos.webhook_data_repo import WebhookDataRepo
 logger = logging.getLogger(__name__)
 
 class UnitOfWork:
+    
     def __init__(
         self,
-        uow_factory: async_sessionmaker[AsyncSession]
+        uow_factory: async_sessionmaker[AsyncSession],
+        error_handler_service: ErrorHandlerService
+
     ):
         self._uow_factory = uow_factory
+        self._error_handler = error_handler_service
 
         self._async_session = None
         self.user = None
@@ -38,9 +43,15 @@ class UnitOfWork:
     
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         try:
-            if exc_type:
+            if exc_type and exc_val:
+                
                 await self._async_session.rollback()
-                logger.info("!WARNING! uow transaction was ended with rollback")
+                
+                exc = self._error_handler.database_exception(exc_val)
+                if exc is not None:
+                    raise exc
+                else:
+                    return False
         finally:
             await self._async_session.close()
 

@@ -10,7 +10,7 @@ from application.interfaces.database.uow import UnitOfWorkInterface
 from domain.dtos.user import UserCreateDTO
 from domain.dtos.refresh_token import RefreshTokenCreateDTO
 from domain.dtos.usecase import RegistrationUsecaseReturnDTO
-from domain.exceptions.auth import UserAlreadyExistError
+from domain.exceptions.auth_exceptions import UserAlreadyExistError
 
 class RegistrationUsecase:
     def __init__(

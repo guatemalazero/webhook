@@ -1,7 +1,7 @@
 from application.interfaces.services.refresh_service import RefreshTokenServiceInterface
 from application.interfaces.database.uow import UnitOfWorkInterface
 from application.interfaces.services.jwt_service import JWTServiceInterface
-from domain.exceptions.auth import RefreshTokenExpiredError
+from domain.exceptions.auth_exceptions import RefreshTokenExpiredError
 
 class RefreshUsecase:
     def __init__(

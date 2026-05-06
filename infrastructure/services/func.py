@@ -1,11 +1,16 @@
 import secrets
 import asyncio
-from typing import Optional
+from typing import (
+    Optional,
+    Any,
+    Literal
+)
 from datetime import (
     datetime,
     timezone
 )
 from domain.dtos.task import TaskDTO
+from domain.dtos.webhook import WebhookDTO
 from application.interfaces.database.uow import UnitOfWorkInterface
 
 class Func:

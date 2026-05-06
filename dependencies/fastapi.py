@@ -18,7 +18,7 @@ from application.usecases.auth.logout import LogoutUsecase
 from application.usecases.webhooks_crud.create import CreateWebhookUsecase
 from application.usecases.webhooks_crud.update import UpdateWebhookUsecase
 from application.usecases.webhooks_crud.delete import DeleteWebhookUsecase
-from application.usecases.webhooks_crud.webhooks_list import WebhooksListUsecase
+from application.usecases.navigation.webhooks_list import WebhooksListUsecase
 from application.usecases.notificator.telegram.create import CreateTelegramNotificatorUsecase
 from application.usecases.webhooks_business.process import ProcessWebhookUsecase
 from dependencies.base import (
@@ -33,7 +33,7 @@ from dependencies.base import (
     url_secret_service,
     telegram_service
 )
-from domain.exceptions.auth import (
+from domain.exceptions.auth_exceptions import (
     RefreshTokenExpiredError,
     AccessTokenExpiredError
 )

@@ -1,5 +1,5 @@
 from application.interfaces.database.uow import UnitOfWorkInterface
-from domain.exceptions.webhook_crud import WebhookNotFoundError
+from domain.exceptions.webhook_crud_exceptions import WebhookNotFoundError
 
 class DeleteWebhookUsecase:
     def __init__(

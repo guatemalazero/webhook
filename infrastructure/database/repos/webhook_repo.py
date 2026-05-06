@@ -78,7 +78,7 @@ class WebhookRepo:
                     user_id=webhook.user_id,
                     name = webhook.name,
                     secret_hashed=webhook.secret_hashed,
-                    notification_id=webhook.notification_address
+                    notification_id=webhook.notification_id
                 )
             )
 

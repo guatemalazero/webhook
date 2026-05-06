@@ -3,16 +3,17 @@ from fastapi import (
     Request,
 )
 from fastapi.responses import JSONResponse
-from domain.exceptions.auth import (
+from domain.exceptions.auth_exceptions import (
     UserNotFoundError,
     UserAlreadyExistError,
     RefreshTokenExpiredError,
     AccessTokenExpiredError,
 )
-from domain.exceptions.webhook_crud import (
-    WebhookNotFoundError as WebhookNotFoundCrud,
+from domain.exceptions.webhook_crud_exceptions import (
+    WebhookNotFoundError as WebhookNotFoundCrud
 )
-from domain.exceptions.webhook_business import (
+
+from domain.exceptions.webhook_business_exceptions import (
     WebhookNotFoundError as WebhookNotFoundBusiness,
     RequiredJSON
 )

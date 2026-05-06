@@ -21,6 +21,7 @@ from infrastructure.services.refresh_service import RefreshTokenService
 from infrastructure.services.func import Func
 from infrastructure.services.telegram_service import TelegramService
 from infrastructure.services.url_secret_service import UrlSecretService
+from infrastructure.services.error_handler_service import ErrorHandlerService
 
 load_dotenv()
 
@@ -66,11 +67,15 @@ func = Func(
     delay=2
 )
 telegram_service = TelegramService(http_client=http_client)
+error_handler_service = ErrorHandlerService()
 
 
 # Функции #
 async def get_uow():
-    async with UnitOfWork(sessionmaker) as session:
+    async with UnitOfWork(
+        uow_factory=sessionmaker,
+        error_handler_service=error_handler_service
+    ) as session:
         yield session
 
 def get_jwt_service():

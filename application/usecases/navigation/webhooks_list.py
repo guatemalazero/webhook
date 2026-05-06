@@ -6,7 +6,7 @@ from domain.dtos.webhook import (
 
 class WebhooksListUsecase:
     def __init__(
-        self
+        self,
     ):
         pass
 
@@ -18,5 +18,5 @@ class WebhooksListUsecase:
         filters = WebhookFilterDTO(user_id=user_id)
         result = await uow.webhook.get_webhooks(filters.filter_to_dict())
 
-        return result
+        return result 
     

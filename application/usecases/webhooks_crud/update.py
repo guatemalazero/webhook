@@ -1,6 +1,6 @@
 from application.interfaces.database.uow import UnitOfWorkInterface
 from domain.dtos.webhook import WebhookUpdateDTO
-from domain.exceptions.webhook_crud import WebhookNotFoundError
+from domain.exceptions.webhook_crud_exceptions import WebhookNotFoundError
 
 class UpdateWebhookUsecase:
     def __init__(

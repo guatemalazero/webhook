@@ -3,7 +3,7 @@ import json
 from application.interfaces.database.uow import UnitOfWorkInterface
 from application.interfaces.services.url_secret_service import UrlSecretServiceInterface
 from application.interfaces.services.enqueue_service import EnqueueServiceInterface
-from domain.exceptions.webhook_business import (
+from domain.exceptions.webhook_business_exceptions import (
     WebhookNotFoundError,
     RequiredJSON
 )
